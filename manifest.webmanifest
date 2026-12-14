@@ -1,0 +1,11 @@
+{
+  "id": "./",
+  "name": "Number Quest",
+  "short_name": "Number Quest",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111633",
+  "theme_color": "#111633",
+  "description": "Addition and subtraction with Cantonese narration."
+}

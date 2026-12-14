@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111633">
+<meta name="description" content="A touch-friendly math game. Ten questions, any pace.">
+<title>Number Quest</title>
+<style>
+:root{color-scheme:dark;--ink:#fff9e9;--muted:#bec6e8;--bg:#111633;--panel:#1a2348;--line:#52619a;--mint:#9df6c2;--gold:#ffdf8b;--pink:#ffafb4;font:clamp(16px,2.1vw,19px)/1.45 system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;color:var(--ink);background:radial-gradient(ellipse at 85% 10%,#303063 0,transparent 37%),radial-gradient(ellipse at 10% 92%,#1f3161 0,transparent 45%),var(--bg)}
+.shell{width:min(100% - 2rem,47rem);margin:auto;padding:clamp(1rem,4vw,2.5rem) 0}.top{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-bottom:1rem}.brand{font-weight:850;letter-spacing:.03em}.brand b{color:var(--gold);margin-right:.32em}.tag{font-size:.84rem;color:var(--muted)}.card{position:relative;border:1px solid var(--line);border-radius:1.5rem;background:var(--panel);padding:clamp(1rem,4vw,2rem);box-shadow:0 18px 50px #070b2280;overflow:hidden}h1,h2,p{margin:0}h1{font-size:clamp(2.4rem,8vw,4.6rem);letter-spacing:-.065em;line-height:1.03;margin:.28rem 0 .5rem}h2{font-size:clamp(2rem,7vw,3.5rem);letter-spacing:-.05em;line-height:1.1}.eyebrow{text-transform:uppercase;font-size:.78rem;font-weight:850;letter-spacing:.15em;color:var(--mint)}.lead{color:var(--muted);max-width:30ch}.hero{position:relative;margin-bottom:1.4rem;z-index:0}.planet{position:absolute;right:1%;top:5%;width:clamp(4rem,21vw,9rem);height:auto;z-index:-1;pointer-events:none}.planet .orbit{transform-origin:center;transform:rotate(-20deg)}fieldset{border:0;padding:0;margin:0 0 1rem;min-width:0}legend{font-weight:750;margin-bottom:.45rem}.choices,.answers{display:grid;gap:.55rem}.choices{grid-template-columns:repeat(auto-fit,minmax(5.6rem,1fr))}.answers{grid-template-columns:1fr 1fr}.choices label,.btn,.answer{font:inherit;cursor:pointer;touch-action:manipulation;min-height:52px;display:flex;justify-content:center;align-items:center;border:1px solid var(--line);background:#222d57;color:var(--ink);border-radius:.75rem;font-weight:750;text-align:center;padding:.52rem .6rem;-webkit-tap-highlight-color:transparent}.choices input{position:absolute;opacity:0;width:1px;height:1px}.choices label:has(input:checked){background:#303c62;border-color:var(--mint);color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}.choices label:has(input:focus-visible),:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.btn.primary{background:var(--mint);color:#112d29;border-color:var(--mint);min-height:56px}.btn.primary:active,.answer:active{transform:scale(.98)}.btn.secondary{background:transparent}.btn[hidden],[hidden]{display:none!important}.steps{display:flex;gap:4px;margin:.55rem 0 1rem}.steps span{background:#39466c;flex:1;height:7px;border-radius:10px}.steps .current{background:var(--gold)}.steps .done{background:var(--mint)}.steps .miss{background:var(--pink)}.scoreline,.actions{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}.scoreline{color:var(--muted);font-weight:700}.scoreline strong{color:var(--mint)}.voice-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.voice-row .btn{min-height:48px}.voice-status{font-size:.85rem;color:var(--muted)}.equation{text-align:center;font-size:clamp(2.5rem,10vw,5.1rem);margin:.8rem 0 1.1rem;white-space:nowrap}.answer{min-height:clamp(64px,10vw,90px);font-size:clamp(1.4rem,5vw,2.25rem);font-variant-numeric:tabular-nums}.answer:disabled{cursor:default;opacity:1}.answer.correct{color:#142d24;background:var(--mint);border-color:var(--mint)}.answer.wrong{color:#391d2b;background:var(--pink);border-color:var(--pink)}.feedback{min-height:3.1rem;display:flex;align-items:center;font-weight:750;color:var(--gold)}.actions .primary{min-width:9rem}.launch{width:100%}.result p{margin:.65rem 0;color:var(--muted)}.result .total{color:var(--gold);font-size:clamp(3rem,11vw,6rem);font-weight:900;font-variant-numeric:tabular-nums}.foot{padding:.85rem .2rem;color:var(--muted);font-size:.88rem}.review{margin:1rem 0;padding-left:1.45rem;color:var(--muted)}.review li{margin:.28rem 0}.hero-copy{max-width:76%}
+@media(max-width:390px){.shell{width:calc(100% - 1rem)}.card{padding:.85rem}.planet{right:0;opacity:.6}.tag{display:none}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+<script src="voice.js?v=3" defer></script>
+<script src="game.js?v=2" defer></script>
+</head>
+<body><main class="shell">
+<header class="top"><span class="brand"><b aria-hidden="true">✦</b> Number Quest</span><span class="tag">Quick mental math</span></header>
+<section id="setup" class="card" aria-labelledby="welcome">
+<div class="hero">
+<svg class="planet" viewBox="0 0 140 120" aria-hidden="true"><circle cx="70" cy="62" r="35" fill="#313d6d" stroke="#a69ffa" stroke-width="2"/><path d="M42 48 Q63 31 93 40M41 72 Q62 90 101 70" fill="none" stroke="#6862a5" stroke-width="4"/><ellipse class="orbit" cx="70" cy="61" rx="57" ry="19" fill="none" stroke="#ffdf8b" stroke-width="3"/><path d="M114 9v15m-7.5-7.5h15M25 87v13m-6.5-6.5h13" stroke="#9df6c2" stroke-width="2" stroke-linecap="round"/></svg>
+<div class="hero-copy"><p class="eyebrow">10 questions • no timer</p><h1 id="welcome">Number Quest</h1><p class="lead">Practise addition and subtraction. Listen to each question in Cantonese, then tap your answer.</p></div>
+</div>
+<form id="launch">
+<fieldset><legend>Choose a level</legend><div class="choices" id="levels">
+<label><input type="radio" name="level" value="easy" checked>Easy</label>
+<label><input type="radio" name="level" value="medium">Medium</label>
+<label><input type="radio" name="level" value="hard">Hard</label>
+</div></fieldset>
+<fieldset><legend>Choose a skill</legend><div class="choices" id="skills">
+<label><input type="radio" name="skill" value="mix" checked>Mixed</label>
+<label><input type="radio" name="skill" value="add">Add</label>
+<label><input type="radio" name="skill" value="sub">Subtract</label>
+</div></fieldset>
+<button class="btn primary launch" type="submit">Start round with sound</button>
+</form>
+</section>
+<section id="game" class="card" aria-labelledby="equation" hidden>
+<div class="scoreline"><span id="progress"></span><span>Score <strong id="score">0</strong> · Streak <strong id="streak">0</strong></span></div>
+<div class="steps" id="steps" aria-hidden="true"></div>
+<div class="voice-row"><button type="button" class="btn secondary" id="hear" lang="yue-HK" aria-label="再聽一次">🔊 再聽一次</button><span id="voice-status" class="voice-status" role="status" lang="yue-HK"></span></div>
+<h2 id="equation" class="equation" tabindex="-1"></h2>
+<div class="answers" id="answers" aria-label="Answer choices"></div>
+<p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+<div class="actions"><button type="button" class="btn secondary" id="quit">Back to setup</button><button type="button" class="btn primary" id="next" hidden>Next question</button></div>
+</section>
+<section id="result" class="card result" aria-labelledby="finish" hidden>
+<p class="eyebrow">Round complete</p><h2 id="finish" tabindex="-1">Mission complete!</h2>
+<div class="total" id="total"></div><p id="resultMeta"></p>
+<div id="review" hidden><p><strong>Try these again:</strong></p><ul class="review" id="mistakes"></ul></div>
+<div class="actions"><button type="button" class="btn primary" id="replay">Play again</button><button type="button" class="btn secondary" id="settings">Change settings</button></div>
+</section>
+<p class="foot" id="best">Your best score is saved on this device when storage is available.</p>
+</main></body></html>

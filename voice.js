@@ -2,18 +2,48 @@
   "use strict";
   const AudioCtx=window.AudioContext||window.webkitAudioContext;
   const synth=window.speechSynthesis;
+  // Safari can return an empty voice list until its speech engine has warmed up.
+  const appleTouch = /iPad|iPhone|iPod|Macintosh/i.test(window.navigator?.userAgent || "");
+  const warmupDeadline = Date.now() + (appleTouch ? 4500 : 1500);
+  const femaleVoice = /sin[ -]?ji|hiu[ -]?(maan|gaai)|曉曼|曉佳|樂怡|lok[ -]?yi|female|woman/i;
+  const maleVoice = /wan[ -]?lung|雲龍|\bmale\b|\bman\b/i;
+  let spoken = false;
   let context, assets, sequence=0, sources=[], active=null, watchdog=0;
   const digits="零一二三四五六七八九";
   const number=n=>n===100?"一百":n<10?digits[n]:((n<20?"":digits[Math.floor(n/10)])+"十"+(n%10?digits[n%10]:""));
   const question=q=>number(q.a)+(q.op==="add"?"加":"減")+number(q.b)+"，等於幾多呀？";
-  function localVoice(){
+  function localVoice(preferredOnly=false){
     try {
       return synth?.getVoices().filter(v=>v.localService===true&&
-        (/^(yue(?:-|$)|zh[-_]HK(?:-|$))/i.test(v.lang)||/Cantonese|Sin[- ]?ji/i.test(v.name)))
+        (/^(yue(?:-|$)|zh[-_]HK(?:-|$))/i.test(v.lang)||/Cantonese|Sin[- ]?ji/i.test(v.name)) &&
+        !maleVoice.test(voiceName(v)) && (!preferredOnly||femaleVoice.test(voiceName(v))))
         .sort((a,b)=>quality(b)-quality(a))[0];
     } catch { return undefined; }
   }
-  function quality(v){return (/premium/i.test(v.name)?4:/enhanced/i.test(v.name)?3:0)+(/Sin[- ]?ji/i.test(v.name)?2:0)+(v.default?1:0);}
+  const voiceName=v=>(v.name || "") + " " + (v.voiceURI || "");
+  function quality(v){
+    const name = voiceName(v);
+    return (femaleVoice.test(name)?30:0)+(/premium/i.test(name)?8:/enhanced/i.test(name)?6:0)
+      + (/sin[ -]?ji/i.test(name)?2:0) + (v.default?1:0);
+  }
+  function waitForVoice(ticket,deadline,preferredOnly=false){
+    return new Promise(resolve=>{
+      let poll;
+      const check=()=>{
+        const v=ticket===sequence?localVoice(preferredOnly):undefined;
+        if(v||ticket!==sequence||Date.now()>=deadline){
+          clearTimeout(poll);
+          synth.removeEventListener?.("voiceschanged",check);
+          resolve(v);
+        }else{
+          clearTimeout(poll);
+          poll=setTimeout(check,100);
+        }
+      };
+      synth.addEventListener?.("voiceschanged",check);
+      check();
+    });
+  }
   function stop(){
     sequence++;
     clearTimeout(watchdog);
@@ -58,7 +88,7 @@
       sources[sources.length-1].onended=()=>{if(ticket===sequence){sources=[];onStatus("");}};
     }catch{if(ticket===sequence)onStatus("未能播放，請撳掣重試。");}
   }
-  function play(q,onStatus){
+  async function play(q,onStatus){
     stop();
     const ticket=sequence;
     onStatus("讀緊…");
@@ -66,8 +96,18 @@
     try{ready=prepareAudio();}catch(error){ready=Promise.reject(error);}
     ready.catch(()=>{});
     const fallback=()=>bundled(q,ticket,onStatus,ready);
-    const cantonese=localVoice();
+    let cantonese=localVoice();
+    if(!cantonese&&synth&&window.SpeechSynthesisUtterance&&!spoken){
+      // Leave Safari time to load the same voice it uses on later questions.
+      const deadline=Math.max(warmupDeadline,Date.now()+(appleTouch?1500:0));
+      if(Date.now()<deadline){
+        onStatus("準備廣東話語音…");
+        cantonese=await waitForVoice(ticket,deadline);
+      }
+    }
+    if(ticket!==sequence)return;
     if(!cantonese||!window.SpeechSynthesisUtterance){fallback();return;}
+    onStatus("讀緊…");
     const u=new SpeechSynthesisUtterance(question(q));
     active=u;
     u.lang=cantonese.lang;u.voice=cantonese;u.rate=.9;
@@ -78,11 +118,32 @@
       try{synth.cancel();}catch{}
       fallback();
     }
-    u.onstart=()=>{if(ticket===sequence&&active===u)clearTimeout(watchdog);};
-    u.onend=()=>{if(ticket===sequence&&active===u){active=null;clearTimeout(watchdog);onStatus("");}};
-    u.onerror=fallBackOnce;
-    watchdog=setTimeout(fallBackOnce,1200);
+    u.onstart=()=>{if(ticket===sequence&&active===u){spoken=true;clearTimeout(watchdog);}};
+    u.onend=()=>{if(ticket===sequence&&active===u){spoken=true;active=null;clearTimeout(watchdog);onStatus("");}};
+    u.onerror=event=>{
+      if(event?.error!=="not-allowed"){fallBackOnce();return;}
+      if(ticket===sequence&&active===u){
+        active=null;clearTimeout(watchdog);
+        onStatus("請撳「再聽一次」播放。");
+      }
+    };
+    watchdog=setTimeout(fallBackOnce,spoken?1800:4500);
     try{synth.speak(u);}catch{fallBackOnce();}
+  }
+  if(synth) localVoice();
+  // Prefer a real tap after Safari has discovered the voice. This avoids the
+  // user-gesture restriction on Safari's first speech-synthesis request.
+  if(appleTouch&&synth&&window.SpeechSynthesisUtterance&&!localVoice(true)){
+    const launch=document.querySelector("#launch button[type='submit']");
+    if(launch){
+      const label=launch.textContent;
+      launch.disabled=true;
+      launch.textContent="Getting Cantonese voice ready…";
+      waitForVoice(sequence,warmupDeadline,true).finally(()=>{
+        launch.disabled=false;
+        launch.textContent=label;
+      });
+    }
   }
   window.NumberQuestVoice={play,stop};
 })();

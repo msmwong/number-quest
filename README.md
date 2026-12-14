@@ -18,3 +18,7 @@ Open http://localhost:8000 and tap **Start round with sound**. Serve the files o
 - `dist/cantonese.mp3` and `dist/cantonese.json`: built-in Cantonese clips and timing index
 
 There is no build step, server-side code, or account requirement in the game itself. Best scores are stored in the browser. The game uses an on-device Cantonese voice when the browser offers one, with bundled audio as a fallback. GitHub source and the hosted game are separate; pushing here does not deploy it.
+
+## Play offline on iPad
+
+Open the GitHub Pages game in Safari while connected. Use Share → Add to Home Screen. Open the icon once while still connected and wait for ‘Ready to play offline on this device.’ The offline copy includes the built-in Cantonese audio.

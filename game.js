@@ -1,7 +1,9 @@
 (function () {
   "use strict";
   const COUNT = 10;
-  const counters = [["⭐","star","stars"],["🌙","moon","moons"],["🚀","rocket","rockets"],["🪐","planet","planets"]];
+  const counters = [["⭐","star","stars"],["🌙","moon","moons"],["🚀","rocket","rockets"],["🪐","planet","planets"],
+    ["🍓","strawberry","strawberries"],["🍭","lollipop","lollipops"],["🧇","waffle","waffles"],["🍕","pizza slice","pizza slices"],
+    ["🧁","cupcake","cupcakes"],["🍪","cookie","cookies"]];
   const types = ["add","sub"];
   const levelNames = {easy:"Easy",medium:"Medium",hard:"Hard"};
   const skillNames = {mix:"Mixed",add:"Addition",sub:"Subtraction"};
@@ -83,7 +85,7 @@
     el("best").textContent=Number.isInteger(best)?"Best for "+levelNames[cfg.level]+" "+skillNames[cfg.skill].toLowerCase()+": "+best+" / "+COUNT+" first try":"No best score for this setting yet.";
   }
   function start(cfg){
-    state={cfg,questions:round(cfg.level,cfg.skill),index:0,counterOffset:random(0,counters.length-1),score:0,streak:0,peak:0,locked:false,answers:[],misses:[]};
+    state={cfg,questions:round(cfg.level,cfg.skill),index:0,pictures:shuffled(counters),score:0,streak:0,peak:0,locked:false,answers:[],misses:[]};
     show("game");bestText(cfg);draw();
   }
   function draw(){
@@ -108,7 +110,7 @@
     helper.hidden=q.a+(q.op==="add"?q.b:0)>20;
     board.replaceChildren();
     if(helper.hidden)return;
-    const [picture,singular,plural]=counters[(state.index+state.counterOffset)%counters.length];
+    const [picture,singular,plural]=state.pictures[state.index%counters.length];
     const label=n=>n===1?singular:plural;
     const group=(size,kind)=>{
       const stars=document.createElement("div");stars.className="star-group "+kind;

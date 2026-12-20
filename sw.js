@@ -1,12 +1,12 @@
 /* Bump VERSION whenever a game asset or its URL changes. */
 "use strict";
-const VERSION = "v3";
+const VERSION = "v4";
 const scope = self.registration.scope;
 const prefix = "number-quest-offline:" + scope + ":";
 const CACHE = prefix + VERSION;
 const url = path => new URL(path, scope).href;
 const PAGE = url("index.html");
-const FILES = ["index.html", "game.js?v=2", "voice.js?v=4", "cantonese.json?v=3",
+const FILES = ["index.html", "game.js?v=3", "voice.js?v=4", "cantonese.json?v=3",
   "cantonese.mp3?v=2", "offline.js?v=1", "manifest.webmanifest"].map(url);
 
 self.addEventListener("install", event => {

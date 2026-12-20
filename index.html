@@ -26,9 +26,20 @@ legend{color:#fff3d8}.choices label{border-color:#9f89df;background:#443480;box-
 @media(max-width:430px){.hero{min-height:158px}.hero-copy{max-width:78%}.hero .planet{right:-1.05rem;opacity:.68}.hero .lead{font-size:.94rem}.hero h1{font-size:clamp(1.95rem,8vw,2.4rem)}}
 @media(prefers-reduced-motion:reduce){.hero .planet{animation:none!important}.btn:active,.answer:active{transform:none!important}}
 
+
+.count-helper{margin:0 0 .85rem;border:1px solid #9986d1;border-radius:.8rem;background:#25194e;padding:.2rem .75rem}
+.count-helper summary{padding:.5rem 0;min-height:44px;cursor:pointer;color:#fff0ad;font-weight:800;touch-action:manipulation}
+.count-tip{margin:.2rem 0 .55rem;color:#f5eaff;font-size:.9rem}
+.star-board{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;padding-bottom:.55rem}
+.star-group{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.16rem;max-width:100%;padding:.25rem;border-radius:.58rem;background:#473775}
+.count-star{display:grid;place-items:center;width:clamp(22px,7vw,38px);height:clamp(22px,7vw,38px);font-size:clamp(1.05rem,4vw,1.65rem);line-height:1;color:#ffe174}
+.star-group.second .count-star{color:#99ebff}.star-plus{font-weight:900;color:white}
+button.count-star{position:relative;width:clamp(44px,10vw,50px);height:44px;border:1px solid #ac9edf;border-radius:.5rem;background:#302257;cursor:pointer;touch-action:manipulation}
+button.count-star[aria-pressed=true]{color:#c3b2dc}
+button.count-star[aria-pressed=true]::after{content:"";position:absolute;width:70%;height:3px;background:#ffacc3;border-radius:3px;transform:rotate(-43deg)}
 </style>
 <script src="voice.js?v=4" defer></script>
-<script src="game.js?v=2" defer></script>
+<script src="game.js?v=3" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <script src="offline.js?v=1" defer></script>
 </head>
@@ -54,10 +65,11 @@ legend{color:#fff3d8}.choices label{border-color:#9f89df;background:#443480;box-
 </form>
 </section>
 <section id="game" class="card" aria-labelledby="equation" hidden>
-<div class="scoreline"><span id="progress"></span><span>Score <strong id="score">0</strong> · Streak <strong id="streak">0</strong></span></div>
+<div class="scoreline"><span id="progress"></span><span>First try <strong id="score">0</strong> · Streak <strong id="streak">0</strong></span></div>
 <div class="steps" id="steps" aria-hidden="true"></div>
 <div class="voice-row"><button type="button" class="btn secondary" id="hear" lang="yue-HK" aria-label="再聽一次">🔊 再聽一次</button><span id="voice-status" class="voice-status" role="status" lang="yue-HK"></span></div>
 <h2 id="equation" class="equation" tabindex="-1"></h2>
+<details id="count-helper" class="count-helper" hidden><summary>Help me count ★</summary><p id="count-tip" class="count-tip" aria-live="polite"></p><div id="star-board" class="star-board"></div></details>
 <div class="answers" id="answers" aria-label="Answer choices"></div>
 <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
 <div class="actions"><button type="button" class="btn secondary" id="quit">Back to setup</button><button type="button" class="btn primary" id="next" hidden>Next question</button></div>
@@ -65,7 +77,7 @@ legend{color:#fff3d8}.choices label{border-color:#9f89df;background:#443480;box-
 <section id="result" class="card result" aria-labelledby="finish" hidden>
 <p class="eyebrow">Round complete</p><h2 id="finish" tabindex="-1">Mission complete!</h2>
 <div class="total" id="total"></div><p id="resultMeta"></p>
-<div id="review" hidden><p><strong>Try these again:</strong></p><ul class="review" id="mistakes"></ul></div>
+<div id="review" hidden><p><strong>Questions you retried:</strong></p><ul class="review" id="mistakes"></ul></div>
 <div class="actions"><button type="button" class="btn primary" id="replay">Play again</button><button type="button" class="btn secondary" id="settings">Change settings</button></div>
 </section>
 <p class="foot" id="offline-status" role="status" hidden></p>

@@ -50,7 +50,8 @@
     if(!chime)return;
     chime.gain.disconnect();chime=null;
   }
-  function celebrate(){
+  // Original, short game cues. A gentle descending cue invites another try.
+  function playCue(notes,volume){
     stopChime();
     const Audio=window.AudioContext||window.webkitAudioContext;
     if(!Audio)return;
@@ -60,19 +61,22 @@
       const gain=ctx.createGain();gain.connect(ctx.destination);
       const playing=chime={gain};
       const now=ctx.currentTime+.01;
-      [523.25,659.25,783.99].forEach((hz,i)=>{
+      notes.forEach((hz,i)=>{
         const osc=ctx.createOscillator(),envelope=ctx.createGain();
-        const at=now+i*.075, end=at+(i===2?.18:.13);
+        const last=i===notes.length-1;
+        const at=now+i*.075, end=at+(last?.18:.13);
         osc.type="sine";osc.frequency.value=hz;
         envelope.gain.setValueAtTime(0,at);
-        envelope.gain.linearRampToValueAtTime(.15,at+.015);
+        envelope.gain.linearRampToValueAtTime(volume,at+.015);
         envelope.gain.linearRampToValueAtTime(0,end);
         osc.connect(envelope);envelope.connect(gain);
-        osc.onended=()=>{osc.disconnect();envelope.disconnect();if(i===2&&chime===playing)stopChime();};
+        osc.onended=()=>{osc.disconnect();envelope.disconnect();if(last&&chime===playing)stopChime();};
         osc.start(at);osc.stop(end+.01);
       });
     }catch{stopChime();}
   }
+  function celebrate(){playCue([523.25,659.25,783.99],.15);}
+  function retryCue(){playCue([392,329.63],.12);}
   function readCurrent(){stopChime();const q=state?.questions[state.index];if(q)voice.play(q,voiceStatus);}
   let scores={};
   try {const old=JSON.parse(localStorage.getItem(storeKey)||"{}");if(old&&typeof old==="object"&&!Array.isArray(old))scores=old;}catch{}
@@ -167,7 +171,8 @@
       if(!s.retried)s.misses.push(q);
       s.retried=true;s.streak=0;
       selected.classList.add("wrong");selected.disabled=true;
-      selected.setAttribute("aria-label",selected.textContent+", already tried");
+      selected.setAttribute("aria-label",selected.textContent+", incorrect, already tried");
+      retryCue();
       feedback.textContent=feedback.textContent==="Good try! Pick another answer."
         ?"You’ve got this! Try again.":"Good try! Pick another answer.";
       refreshScore();

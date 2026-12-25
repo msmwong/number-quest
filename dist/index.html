@@ -22,7 +22,10 @@ legend{color:#fff3d8}.choices label{border-color:#9f89df;background:#443480;box-
 .btn{border-color:#a88cea}.btn.primary{color:#32204c;background:#ffdc68;border:2px solid #ffefae;box-shadow:0 4px #8c6533}.btn.primary:hover{background:#ffeb98}.btn.primary:active{box-shadow:0 1px #8c6533;transform:translateY(2px)}.btn.secondary{background:#302663;color:#fef3ed;border:2px solid #8c77ca}.btn.secondary:hover{background:#493987}
 .scoreline{color:#efdeff}.scoreline strong{color:#aef2d3}.steps span{background:#594d92;height:10px}.steps .current{background:#ffda63;box-shadow:0 0 0 1px #ffe5a168}.steps .done{background:#8bf0c4}.steps .miss{background:#ffb2bd}
 .equation{padding:.55rem .4rem;margin:.75rem 0 1rem;border:1px solid #9478dd;border-radius:1rem;background:linear-gradient(110deg,#281c57,#513791);color:#fff2ce;font-variant-numeric:tabular-nums;text-shadow:0 2px #1a103b;box-shadow:inset 0 0 0 3px #c096ff15}
-.answer{--tile:#dbceff;background:var(--tile);color:#2d2150;border:2px solid #fff7ff;box-shadow:0 4px #171132}.answer:nth-child(2){--tile:#a5e9fa}.answer:nth-child(3){--tile:#ffcfdf}.answer:nth-child(4){--tile:#ffe494}.answer:not(:disabled):hover{filter:brightness(1.09)}.answer.correct{color:#163e2f;box-shadow:0 4px #326f5a}.answer.wrong{color:#4e1d32;box-shadow:0 4px #a85769;text-decoration:line-through;text-decoration-thickness:.13em;text-decoration-color:#9c204e;background:#ffb2c5;border-color:#dc7896}.feedback{color:#ffde94}.result .total{color:#ffe078;text-shadow:0 4px #77458b}.result .actions{padding-top:.35rem}
+.answer{--tile:#dbceff;background:var(--tile);color:#2d2150;border:2px solid #fff7ff;box-shadow:0 4px #171132}.answer:nth-child(2){--tile:#a5e9fa}.answer:nth-child(3){--tile:#ffcfdf}.answer:nth-child(4){--tile:#ffe494}.answer:not(:disabled):hover{filter:brightness(1.09)}.answer.correct{color:#163e2f;box-shadow:0 4px #326f5a}.answer.wrong{position:relative;color:#4e1d32;box-shadow:0 4px #a85769;background:#ffb2c5;border-color:#b52648;isolation:isolate}
+/* Draw a real X over the whole choice, including Safari flex-button text. */
+.answer.wrong::before,.answer.wrong::after{content:"";position:absolute;left:50%;top:50%;width:72%;max-width:5.6rem;height:.29rem;background:#b30d36;border-radius:1rem;box-shadow:0 0 0 1px #ffe3eb;pointer-events:none;z-index:2;transform:translate(-50%,-50%) rotate(28deg)}
+.answer.wrong::after{transform:translate(-50%,-50%) rotate(-28deg)}.feedback{color:#ffde94}.result .total{color:#ffe078;text-shadow:0 4px #77458b}.result .actions{padding-top:.35rem}
 @media(max-width:430px){.hero{min-height:158px}.hero-copy{max-width:78%}.hero .planet{right:-1.05rem;opacity:.68}.hero .lead{font-size:.94rem}.hero h1{font-size:clamp(1.95rem,8vw,2.4rem)}}
 @media(prefers-reduced-motion:reduce){.hero .planet{animation:none!important}.btn:active,.answer:active{transform:none!important}}
 
@@ -82,5 +85,5 @@ button.count-star[aria-pressed=true]::after{content:"";position:absolute;width:7
 </section>
 <p class="foot" id="offline-status" role="status" hidden></p>
 <p class="foot" id="best">Your best score is saved on this device when storage is available.</p>
-<p class="foot" style="font-size:.75rem;padding-top:0">Version 7 · Counting pictures open</p>
+<p class="foot" style="font-size:.75rem;padding-top:0">Version 8 · Bold red X</p>
 </main></body></html>

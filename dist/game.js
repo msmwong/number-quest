@@ -76,14 +76,14 @@
     }catch{stopChime();}
   }
   function celebrate(){playCue([523.25,659.25,783.99],.15);}
-  function retryCue(){playCue([392,329.63],.12);}
+  function retryCue(){playCue([392,329.63],.24);}
   function readCurrent(){stopChime();const q=state?.questions[state.index];if(q)voice.play(q,voiceStatus);}
   let scores={};
   try {const old=JSON.parse(localStorage.getItem(storeKey)||"{}");if(old&&typeof old==="object"&&!Array.isArray(old))scores=old;}catch{}
   let state=null;
   const settings=()=>({level:form.elements.level.value,skill:form.elements.skill.value});
   const key=({level,skill})=>level+":"+skill;
-  function show(name){views.forEach(v=>el(v).hidden=v!==name);}
+  function show(name){views.forEach(v=>el(v).hidden=v!==name);document.body.classList.toggle("playing",name==="game");}
   function bestText(cfg){
     const best=scores[key(cfg)];
     el("best").textContent=Number.isInteger(best)?"Best for "+levelNames[cfg.level]+" "+skillNames[cfg.skill].toLowerCase()+": "+best+" / "+COUNT+" first try":"No best score for this setting yet.";

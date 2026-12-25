@@ -40,9 +40,67 @@ legend{color:#fff3d8}.choices label{border-color:#9f89df;background:#443480;box-
 button.count-star{position:relative;width:clamp(44px,10vw,50px);height:44px;border:1px solid #ac9edf;border-radius:.5rem;background:#302257;cursor:pointer;touch-action:manipulation}
 button.count-star[aria-pressed=true]{color:#c3b2dc}
 button.count-star[aria-pressed=true]::after{content:"";position:absolute;width:70%;height:3px;background:#ffacc3;border-radius:3px;transform:rotate(-43deg)}
+
+/* Compact tablet layout: keep the full round visible without clipping small screens. */
+body.playing .shell{width:min(calc(100% - 20px),66rem);padding:8px 0 10px}
+body.playing .top{margin-bottom:7px;gap:6px}
+body.playing .brand,body.playing .tag{padding:.16rem .6rem}
+body.playing .foot{display:none}
+body.playing #game{padding:clamp(10px,1.6vw,20px);border-radius:1rem}
+body.playing .scoreline{font-size:.88rem}
+body.playing .steps{margin:.35rem 0 .5rem}
+body.playing .steps span{height:7px}
+.play-body{display:grid;gap:8px}
+.question-pane,.answer-pane{min-width:0;display:flex;flex-direction:column;gap:6px}
+body.playing .voice-row{gap:.4rem}
+body.playing .voice-row .btn{min-height:44px;padding:.3rem .55rem}
+body.playing .equation{font-size:clamp(2rem,6vw,3.65rem);padding:.3rem .35rem;margin:0;line-height:1.12}
+body.playing .count-helper{margin:0;padding:0 .5rem}
+body.playing .count-helper summary{min-height:44px;padding:.38rem 0}
+body.playing .count-tip{font-size:.85rem;margin:0 0 .25rem}
+body.playing .star-board{gap:.2rem .4rem;padding-bottom:.35rem}
+body.playing .star-group{gap:3px;padding:4px}
+body.playing span.count-star{width:32px;height:32px;font-size:1.4rem}
+body.playing button.count-star{width:44px;height:44px;font-size:1.4rem}
+body.playing .answers{gap:7px}
+body.playing .answer{min-height:58px;font-size:clamp(1.65rem,4vw,2.4rem);padding:.25rem .4rem}
+body.playing .feedback{min-height:1.8rem;font-size:.95rem;line-height:1.25}
+body.playing .actions{flex-wrap:nowrap;gap:.45rem}
+body.playing .actions .btn{min-height:44px;padding:.35rem .6rem}
+body.playing .actions .primary{min-width:0}
+@media (min-width:650px) and (orientation:portrait){
+ body.playing .star-group.take-away{grid-template-columns:repeat(10,44px)}
+}
+@media (min-width:680px) and (orientation:landscape){
+ .play-body{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(10px,2vw,22px);align-items:start}
+ body.playing .star-group.take-away{grid-template-columns:repeat(6,44px)}
+ body.playing .answers{grid-auto-rows:minmax(76px,1fr);gap:10px}
+ body.playing .answer-pane{justify-content:space-between;align-self:stretch}
+ body.playing .answers{flex:1}
+ body.playing .feedback{min-height:2.4rem}
+}
+@media (min-width:700px) and (orientation:landscape) and (max-height:680px){
+ body:not(.playing) .shell{padding:8px 0}
+ body:not(.playing) .top{margin-bottom:8px}
+ #setup,#result{padding:14px}
+ #setup .hero{min-height:110px;margin-bottom:.55rem;padding:.6rem}
+ #setup .hero h1{font-size:2.4rem;margin:.15rem 0}
+ #setup fieldset{margin-bottom:.45rem}
+ #setup legend{margin-bottom:.2rem}
+ #setup .choices label,#setup .launch{min-height:44px;padding:.3rem}
+ .foot{padding:.2rem .1rem}
+ #result .review{columns:2;margin:.4rem 0}
+ #result p{margin:.3rem 0}
+ #result .total{font-size:3.2rem}
+}
+@media (max-width:390px){
+ body.playing .actions .btn{font-size:.82rem}
+ body.playing .answer{min-height:52px}
+}
+
 </style>
 <script src="voice.js?v=4" defer></script>
-<script src="game.js?v=6" defer></script>
+<script src="game.js?v=7" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <script src="offline.js?v=1" defer></script>
 </head>
@@ -70,12 +128,12 @@ button.count-star[aria-pressed=true]::after{content:"";position:absolute;width:7
 <section id="game" class="card" aria-labelledby="equation" hidden>
 <div class="scoreline"><span id="progress"></span><span>First try <strong id="score">0</strong> · Streak <strong id="streak">0</strong></span></div>
 <div class="steps" id="steps" aria-hidden="true"></div>
-<div class="voice-row"><button type="button" class="btn secondary" id="hear" lang="yue-HK" aria-label="再聽一次">🔊 再聽一次</button><span id="voice-status" class="voice-status" role="status" lang="yue-HK"></span></div>
+<div class="play-body"><div class="question-pane"><div class="voice-row"><button type="button" class="btn secondary" id="hear" lang="yue-HK" aria-label="再聽一次">🔊 再聽一次</button><span id="voice-status" class="voice-status" role="status" lang="yue-HK"></span></div>
 <h2 id="equation" class="equation" tabindex="-1"></h2>
 <details id="count-helper" class="count-helper" hidden><summary>Help me count ★</summary><p id="count-tip" class="count-tip" aria-live="polite"></p><div id="star-board" class="star-board"></div></details>
-<div class="answers" id="answers" aria-label="Answer choices"></div>
+</div><div class="answer-pane"><div class="answers" id="answers" aria-label="Answer choices"></div>
 <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
-<div class="actions"><button type="button" class="btn secondary" id="quit">Back to setup</button><button type="button" class="btn primary" id="next" hidden>Next question</button></div>
+<div class="actions"><button type="button" class="btn secondary" id="quit">Back to setup</button><button type="button" class="btn primary" id="next" hidden>Next question</button></div></div></div>
 </section>
 <section id="result" class="card result" aria-labelledby="finish" hidden>
 <p class="eyebrow">Round complete</p><h2 id="finish" tabindex="-1">Mission complete!</h2>
@@ -85,5 +143,5 @@ button.count-star[aria-pressed=true]::after{content:"";position:absolute;width:7
 </section>
 <p class="foot" id="offline-status" role="status" hidden></p>
 <p class="foot" id="best">Your best score is saved on this device when storage is available.</p>
-<p class="foot" style="font-size:.75rem;padding-top:0">Version 8 · Bold red X</p>
+<p class="foot" style="font-size:.75rem;padding-top:0">Version 9 · One-screen play</p>
 </main></body></html>

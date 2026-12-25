@@ -110,8 +110,8 @@
   }
   function drawStars(q){
     const helper=el("count-helper"), board=el("star-board"), tip=el("count-tip");
-    helper.open=false;
     helper.hidden=q.a+(q.op==="add"?q.b:0)>20;
+    helper.open=!helper.hidden;
     board.replaceChildren();
     if(helper.hidden)return;
     const [picture,singular,plural]=state.pictures[state.index%counters.length];

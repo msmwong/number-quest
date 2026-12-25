@@ -1,6 +1,6 @@
 /* Bump VERSION whenever a game asset or its URL changes. */
 "use strict";
-const VERSION = "v9";
+const VERSION = "v10";
 const scope = self.registration.scope;
 const prefix = "number-quest-offline:" + scope + ":";
 const CACHE = prefix + VERSION;
